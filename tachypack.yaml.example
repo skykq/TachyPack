@@ -1,0 +1,55 @@
+# TachyPack 配置。密钥放在 .env，不写在这个文件里。
+
+gateway:
+  host: 127.0.0.1
+  port: 8787
+  public_base_url: http://127.0.0.1:8787
+
+agents:
+  - name: this-pc
+    token_env: TACHYPACK_AGENT_TOKEN
+
+agent:
+  name: this-pc
+  token_env: TACHYPACK_AGENT_TOKEN
+  gateway_url: ws://127.0.0.1:8787/v1/agent/ws
+  mode: dry-run
+
+policy:
+  requester_may_approve: true
+  max_actions: 30
+  step_timeout_seconds: 300
+  approvers: []
+
+allow:
+  - channel: webhook
+    user_id: owner
+
+channels:
+  webhook:
+    secret_env: TACHYPACK_WEBHOOK_SECRET
+  feishu:
+    app_id_env: TACHYPACK_FEISHU_APP_ID
+    app_secret_env: TACHYPACK_FEISHU_APP_SECRET
+    verification_token_env: TACHYPACK_FEISHU_VERIFICATION_TOKEN
+    encrypt_key_env: TACHYPACK_FEISHU_ENCRYPT_KEY
+  wecom:
+    corp_id_env: TACHYPACK_WECOM_CORP_ID
+    agent_id_env: TACHYPACK_WECOM_AGENT_ID
+    secret_env: TACHYPACK_WECOM_SECRET
+    token_env: TACHYPACK_WECOM_TOKEN
+    encoding_aes_key_env: TACHYPACK_WECOM_AES_KEY
+  qq:
+    app_id_env: TACHYPACK_QQ_APP_ID
+    client_secret_env: TACHYPACK_QQ_CLIENT_SECRET
+
+model:
+  planner_base_url_env: TACHYPACK_PLANNER_BASE_URL
+  planner_api_key_env: TACHYPACK_PLANNER_API_KEY
+  planner_model_env: TACHYPACK_PLANNER_MODEL
+  decision_base_url_env: TACHYPACK_DECISION_BASE_URL
+  decision_api_key_env: TACHYPACK_DECISION_API_KEY
+  decision_model_env: TACHYPACK_DECISION_MODEL
+
+paths:
+  data_dir: data

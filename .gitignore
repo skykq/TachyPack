@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.env
+tachypack.yaml
+data/
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+*.log
